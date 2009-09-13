@@ -34,7 +34,8 @@ setup(name='bitsyblog',
           'markup',
           'skimpygimpy',
           'lxml',
-          'PyRSS2Gen'
+          'PyRSS2Gen',
+          'docutils'
       ],
       dependency_links=[ 
         'https://svn.openplans.org/svn/standalone/markup#egg=markup',
