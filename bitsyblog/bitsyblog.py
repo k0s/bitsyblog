@@ -68,7 +68,7 @@ class BitsyBlog(object):
         self.blog = FileBlog(self.file_dir)
         self.cooker = self.restructuredText
 
-        if hasattr(self, 'help_file') and os.path.exists(self.help_file):
+        if self.help_file and os.path.exists(self.help_file):
             help = file(self.help_file).read()
             self.help = docutils.core.publish_string(help,
                                                      writer_name='html',
