@@ -15,7 +15,7 @@ def validate_css(css):
     url = url % urllib.quote_plus(css)
     foo = urllib2.urlopen(url)
     text = foo.read()
-    return not 'We found the following errors' in text
+    return not 'We found the following errors' in text # XXX hacky
 
 def date(datestamp):
     datestamp = os.path.split(datestamp)[-1]
