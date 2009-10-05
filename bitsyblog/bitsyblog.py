@@ -33,6 +33,7 @@ from cStringIO import StringIO
 from docutils.utils import SystemMessage
 from lxml import etree
 from markup.form import Form
+from pkg_resources import resource_filename
 from user import FilespaceUsers
 from webob import Request, Response, exc
 
@@ -52,7 +53,7 @@ class BitsyBlog(object):
                  'subject': '[ %(date)s ]:',
                  'n_links': 5, # number of links for navigation
                  'site_name': 'bitsyblog',
-                 'help_file': None
+                 'help_file': None,
                  }
 
     def __init__(self, **kw):
@@ -314,7 +315,8 @@ class BitsyBlog(object):
             datestamp = utils.datestamp(dates[i])
             self.blog.post(user, datestamp, entries[i], 'public')
         
-        return exc.HTTPOk("%s posts blogged by bitsy" % len(entries))
+        # TODO: redirect to index page
+        return exc.HTTPOk("%s posts blogged" % len(entries))
 
 
     def error(self):
