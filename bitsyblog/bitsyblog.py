@@ -25,14 +25,15 @@ import markup
 import os
 import PyRSS2Gen
 import re
-import utils
+
+import utils # local import
 
 from blog import FileBlog
+from cStringIO import StringIO
 from docutils.utils import SystemMessage
 from lxml import etree
-from user import FilespaceUsers
 from markup.form import Form
-from cStringIO import StringIO
+from user import FilespaceUsers
 from webob import Request, Response, exc
 
 ### exceptions
