@@ -146,7 +146,7 @@ class BitsyBlog(object):
     def get_user_space(self, user, path, request):
         """returns a part of the user space"""
 
-        request.user = self.users[user] # user whose blog is viewed
+#        request.user = self.users[user] # user whose blog is viewed
         check = self.check_user(user, request) # is this the authenticated user?
 
         feed = None # not an rss/atom feed by default (flag)
@@ -234,8 +234,6 @@ class BitsyBlog(object):
 
         ### user space
         user, path = self.userpath(request)
-        if user not in self.users:
-            return exc.HTTPNotFound("No blog found for %s" % user)
 
         return self.get_user_space(user, path, request)
 
@@ -247,10 +245,6 @@ class BitsyBlog(object):
         
         # find user + path
         user, path = self.userpath(request)
-
-        if user not in self.users:
-            return exc.HTTPNotFound("No blog found for %s" % user)
-        request.user = self.users[user]
 
         check = self.check_user(user)
         if check is not None:
@@ -384,7 +378,11 @@ class BitsyBlog(object):
         path = request.path_info.strip('/').split('/')
         name = path[0]
         path = path[1:]
-        if not name:
+        if name:
+            if name not in self.users:
+                exc.HTTPNotFound("No blog found for %s" % user)
+            request.user = self.users[name]
+        else:
             name = None
         return name, path
 
@@ -861,6 +859,7 @@ class BitsierBlog(BitsyBlog):
         path = request.path_info.strip('/').split('/')
         if path == ['']:
             path = []
+        request.user = self.users[self.user]
         return self.user, path
 
     def user_url(self, request, user, *args, **kw):
