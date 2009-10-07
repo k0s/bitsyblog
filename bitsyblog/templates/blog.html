@@ -1,7 +1,44 @@
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:py="http://genshi.edgewall.org/">
 
-<div py:for="entry in blog"
-     id="${blog_id}" class="blog-entry">
-  <a name="${blog_id}" />
-  <div class="subject">
-    <a href="TODO">${subject}</a>
-    
+  <head>
+    <title>${user} - ${site_name}</title>
+
+    <py:for each="index, sheet in stylesheets">
+    </py:for>
+
+  </head>
+
+  <body>
+    <xi:include href="navigation.html">
+      
+      <div py:for="entry in blog"
+           id="${entry.datestamp()}" class="blog-entry">
+        <a name="${entry.datestamp()}" />
+        
+        <div class="subject">
+          <a href="TODO">${subject}</a>
+          <em py:if="entry.privacy == secret and role == 'friend'">
+            secret
+          </em>
+        </div>
+        
+        ${body}
+        
+        <!-- privacy settings -->
+        <div py:if="role == 'author'">
+          <form action="TODO" method="post">
+            <span title="viewable to everyone">public<input checked type="radio" name="privacy" value="public"/></span> 
+            <span title="viewable only to your friends">secret<input type="radio" name="privacy" value="secret"/></span> 
+            <span title="viewable only to you">private<input type="radio" name="privacy" value="private"/></span>
+            <input type="submit" name="submit" value="Change Privacy" />
+          </form>
+        </div>
+
+      </div>
+  </body>
+
+</html>
