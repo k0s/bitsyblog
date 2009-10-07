@@ -2,12 +2,14 @@
     PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:py="http://genshi.edgewall.org/">
+      xmlns:py="http://genshi.edgewall.org/"
+      xmlns:xi="http://www.w3.org/2001/XInclude">
 
   <head>
     <title>${user} - ${site_name}</title>
 
     <py:for each="index, sheet in stylesheets">
+      <link />
     </py:for>
 
   </head>
@@ -28,14 +30,21 @@
         
         ${body}
         
-        <!-- privacy settings -->
         <div py:if="role == 'author'">
+
+          <!-- privacy settings -->
           <form action="TODO" method="post">
             <span title="viewable to everyone">public<input checked type="radio" name="privacy" value="public"/></span> 
             <span title="viewable only to your friends">secret<input type="radio" name="privacy" value="secret"/></span> 
             <span title="viewable only to you">private<input type="radio" name="privacy" value="private"/></span>
             <input type="submit" name="submit" value="Change Privacy" />
           </form>
+
+          <!-- mangled URL -->
+          <div>
+            <span title="${'You can give this URL so people may see this %s post without logging in' % entry.privacy}">Mangled URL:</span>
+            <a href="TODO">${'TODO'}</a>
+          </div>
         </div>
 
       </div>
