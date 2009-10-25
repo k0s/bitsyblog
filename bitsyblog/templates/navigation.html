@@ -5,7 +5,14 @@
       xmlns:py="http://genshi.edgewall.org/"
       xmlns:xi="http://www.w3.org/2001/XInclude"
       py:strip="True">
-  <!-- nav bar -->
 
+  <!-- nav bar -->
+  <div class="site-nav">
+    <ul>
+      <li py:for="link, name in links">
+        <a href="${link}">${name}</a>
+      </li>
+    </ul>
+  </div>
     
 </html>
