@@ -230,10 +230,11 @@ class BitsyBlog(object):
         # GENSHI: data dictionary
         request.environ['data'] = { 'site_name': self.site_name,
                                     'request': request,
-                                    'link': self.liin}
+                                    'link': self.link,
+                                    'escape': cgi.escape }
 
         # front matter of the site
-        index = self.get_index()
+        index = get_index()
         if index is not None:
             return index
 
@@ -883,7 +884,8 @@ class BitsierBlog(BitsyBlog):
         # GENSHI: global data dictionary
         request.environ['data'] = { 'site_name': self.site_name,
                                     'request': request,
-                                    'link': self.link }
+                                    'link': self.link,
+                                    'escape': cgi.escape }
 
         ### user space
         user, path = self.userpath(request)

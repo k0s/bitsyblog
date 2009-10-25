@@ -21,61 +21,65 @@
     
     <xi:include href="navigation.html" />
       
-      <div class="navigation"
-           py:if="n_links == 0 or not len(blog)"
-           py:with="_n_links = (n_links != -1) and n_links or len(blog)">
-        <ul>
-          <li py:for="index in range(_n_links)">
-          </li>
-        </ul>
-        <a py:if="_n_links != len(blog)" href="TODO?n=all">more</a>
-      </div>
+    <!-- blog navigation -->
+    <div class="navigation"
+         py:if="n_links == 0 or len(blog) &gt; 1"
+         py:with="_n_links = (n_links != -1) and n_links or len(blog)">
+      <ul>
+        <li py:for="index in range(_n_links)"
+            py:with="synopsis = blog[index].title()">
+          <a href="#${blog[index].datestamp()}">${blog[index].date.strftime(date_format)}</a><py:if test="synopsis">: ${escape(synopsis)}</py:if>
+        </li>
+      </ul>
+      <a py:if="_n_links != len(blog)" href="${request.path}?n=all">more</a>
+    </div>
 
-      <!-- blog entries -->
-      <div py:for="entry in blog"
-           id="${entry.datestamp()}" class="blog-entry">
-        <a name="${entry.datestamp()}" />
+    <!-- blog entries -->
+    <div py:for="entry in blog"
+         id="${entry.datestamp()}" class="blog-entry">
+      <a name="${entry.datestamp()}" />
+      
+      <div class="subject">
+        <a href="${user_url(request, request.user.name, entry.datestamp())}">${subject % dict(date=entry.date.strftime(date_format))}</a>
+        <em py:if="entry.privacy == 'secret' and role == 'friend'">
+          secret
+        </em>
+      </div>
         
-        <div class="subject">
-          <a href="${user_url(request, request.user.name, entry.datestamp())}">${subject % dict(date=entry.date.strftime(date_format))}</a>
-          <em py:if="entry.privacy == 'secret' and role == 'friend'">
+      ${entry.cooked_body}
+      
+      <div py:if="role == 'author'">
+
+        <!-- privacy settings -->
+        <form action="TODO" method="post">
+          <span title="viewable to everyone">
+            public
+            <input type="radio" name="privacy" value="public" 
+                   py:attrs="{'checked': entry.privacy=='public' and True or None}"/>
+          </span> 
+          <span title="viewable only to your friends">
             secret
-          </em>
+            <input type="radio" name="privacy" value="secret" 
+                   py:attrs="{'checked': entry.privacy=='secret' and True or None}"/>
+          </span> 
+          <span title="viewable only to you">
+            private
+            <input type="radio" name="privacy" value="private"
+                   py:attrs="{'checked': entry.privacy=='private' and True or None}"/>
+          </span>
+          <input type="submit" name="submit" value="Change Privacy" />
+        </form>
+
+        <!-- mangled URL -->
+        <div py:if="entry.privacy != 'public'"
+             py:with="mangled_url = mangledurl(request, entry)">
+          <span title="${'You can give this URL so people may see this %s post without logging in' % entry.privacy}">Mangled URL:</span>
+          <a href="${mangled_url}">${mangled_url}</a>
         </div>
-        
-        ${entry.cooked_body}
-        
-        <div py:if="role == 'author'">
-
-          <!-- privacy settings -->
-          <form action="TODO" method="post">
-            <span title="viewable to everyone">
-              public
-              <input type="radio" name="privacy" value="public" 
-                     py:attrs="{'checked': entry.privacy=='public' and True or None}"/>
-            </span> 
-            <span title="viewable only to your friends">
-              secret
-              <input type="radio" name="privacy" value="secret" 
-                     py:attrs="{'checked': entry.privacy=='secret' and True or None}"/>
-            </span> 
-            <span title="viewable only to you">
-              private
-              <input type="radio" name="privacy" value="private"
-                     py:attrs="{'checked': entry.privacy=='private' and True or None}"/>
-            </span>
-            <input type="submit" name="submit" value="Change Privacy" />
-          </form>
-
-          <!-- mangled URL -->
-          <div py:if="entry.privacy != 'public'"
-               py:with="mangled_url = mangledurl(request, entry)">
-            <span title="${'You can give this URL so people may see this %s post without logging in' % entry.privacy}">Mangled URL:</span>
-            <a href="${mangled_url}">${mangled_url}</a>
-          </div>
-        </div>
-
       </div>
+      
+    </div><!-- blog-entry -->
+
   </body>
 
 </html>
