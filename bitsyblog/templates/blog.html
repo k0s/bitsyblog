@@ -8,11 +8,11 @@
   <head>
     <title>${user} - ${site_name}</title>
 
-    <py:for each="index, sheet in enumerate(stylesheets)">
-      <link href="${link(request, ('css', sheet))}"
+    <py:for each="index, (href, sheet) in enumerate(stylesheets)">
+      <link href="${href}"
             type="text/css" 
             rel="${index and 'alternate stylesheet' or 'stylesheet'}"
-            title="sheet.rsplit('.', 1)[0]"/>
+            title="${sheet}"/>
     </py:for>
 
   </head>
@@ -28,7 +28,7 @@
       <ul>
         <li py:for="index in range(_n_links)"
             py:with="synopsis = blog[index].title()">
-          <a href="#${blog[index].datestamp()}">${blog[index].date.strftime(date_format)}</a><py:if test="synopsis">: ${escape(synopsis)}</py:if>
+          <a href="#${blog[index].datestamp()}">${blog[index].date.strftime(date_format)}</a><py:if test="synopsis">: ${synopsis}</py:if>
         </li>
       </ul>
       <a py:if="_n_links != len(blog)" href="${request.path}?n=all">more</a>

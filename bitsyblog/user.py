@@ -97,9 +97,10 @@ class FilespaceUsers(BitsyUsers):
                 css_files.insert(0, css_files.pop(index))
             except ValueError:
                 pass
-        return [ dict(filename=i, name=i.rsplit('.css',1)[0],
-                      css=file(os.path.join(css_dir, i)).read())
-                 for i in css_files ]
+        retval = [ dict(filename=i, name=i.rsplit('.css',1)[0],
+                        css=file(os.path.join(css_dir, i)).read())
+                   for i in css_files ]
+        return retval
 
     ### interfaces for BitsyUsers
 
