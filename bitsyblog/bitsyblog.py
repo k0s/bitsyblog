@@ -113,7 +113,7 @@ class BitsyBlog(object):
         n_links = self.number_of_links(request)
 
         ### the front page
-        if not path: 
+        if not path:
             return self.get_response(self.index(n_links))
 
         ### feeds
@@ -146,6 +146,8 @@ class BitsyBlog(object):
         # logo
         if path == 'bitsyblog.png':
             logo = os.path.join(self.file_dir, 'bitsyblog.png')
+            if not os.path.exists(logo):
+                raise exc.HTTPNotFound
             return self.get_response(file(logo, 'rb').read(), content_type='image/png') # should use FileApp
 
     def get_user_space(self, user, path, request):
@@ -234,7 +236,7 @@ class BitsyBlog(object):
                                     'escape': cgi.escape }
 
         # front matter of the site
-        index = get_index()
+        index = self.get_index(request)
         if index is not None:
             return index
 
@@ -563,7 +565,8 @@ class BitsyBlog(object):
         request.environ['data']['links'] = links
 
 
-    def index(self, n_links):
+    def index(self, request, n_links):
+        
         retval = StringIO()
         print >> retval, '<h1><img src="bitsyblog.png" alt="bitsyblog"/></h1>'
 
