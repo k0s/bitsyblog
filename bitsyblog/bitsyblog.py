@@ -106,6 +106,12 @@ class BitsyBlog(object):
         res = Response(content_type=content_type, body=text)
         return res
 
+    def logo(self, request):
+        _logo = 'bitsyblog.png' # TODO: should go to self.logo 
+        logo = os.path.join(self.file_dir, _logo)
+        if os.path.exists(logo):
+            return self.link(request, _logo)
+
     def get_index(self, request):
         """returns material pertaining to the root of the site"""
 
@@ -114,7 +120,7 @@ class BitsyBlog(object):
 
         ### the front page
         if not path:
-            return self.get_response(self.index(n_links))
+            return self.get_response(self.index(request, n_links))
 
         ### feeds
 
@@ -146,7 +152,7 @@ class BitsyBlog(object):
         # logo
         if path == 'bitsyblog.png':
             logo = os.path.join(self.file_dir, 'bitsyblog.png')
-            if not os.path.exists(logo):
+            if not self.logo(request):
                 raise exc.HTTPNotFound
             return self.get_response(file(logo, 'rb').read(), content_type='image/png') # should use FileApp
 
@@ -233,7 +239,7 @@ class BitsyBlog(object):
         request.environ['data'] = { 'site_name': self.site_name,
                                     'request': request,
                                     'link': self.link,
-                                    'escape': cgi.escape }
+                                    'logo': self.logo(request) }
 
         # front matter of the site
         index = self.get_index(request)
@@ -552,7 +558,7 @@ class BitsyBlog(object):
         user = self.authenticated(request)
         if user:
             links.extend([(self.user_url(request, user), user),
-                          (self.user_url(request, user, 'post'), user),
+                          (self.user_url(request, user, 'post'), 'post'),
                           (self.user_url(request, user, 'preferences'), 'preferences'),
                           (self.link(request, 'logout'), 'logout')])
         else:
@@ -566,30 +572,34 @@ class BitsyBlog(object):
 
 
     def index(self, request, n_links):
-        
-        retval = StringIO()
-        print >> retval, '<h1><img src="bitsyblog.png" alt="bitsyblog"/></h1>'
+        data = request.environ['data']
+        self.site_nav(request)
+        template = self.loader.load('index.html')
+        return template.generate(**request.environ['data']).render()
 
-        # get the blogs
-        blogs = {}
-        for user in self.users:
-            blog = self.blog(user, ('public',), n_links)
-            if blog:
-                blogs[user] = blog
-        users = blogs.keys()
+#         retval = StringIO()
+#         print >> retval, '<h1><img src="bitsyblog.png" alt="bitsyblog"/></h1>'
 
-        # display latest active user first
-        users.sort(key=lambda user: blogs[user][0].date, reverse=True)
+#         # get the blogs
+#         blogs = {}
+#         for user in self.users:
+#             blog = self.blog(user, ('public',), n_links)
+#             if blog:
+#                 blogs[user] = blog
+#         users = blogs.keys()
 
-        # display users' blogs
-        for user in users:
-            print >> retval, '<div id="%s" class="user">' % user
-            print >> retval, '<a href="%s">%s</a>' % (user, user)
-            blog = blogs[user]
-            print >> retval, self.navigation(user, blog, '/%s' % user, n_links)
-            print >> retval, '</div>'
+#         # display latest active user first
+#         users.sort(key=lambda user: blogs[user][0].date, reverse=True)
 
-        return self.render(request, retval.getvalue(), feedtitle=self.site_name)
+#         # display users' blogs
+#         for user in users:
+#             print >> retval, '<div id="%s" class="user">' % user
+#             print >> retval, '<a href="%s">%s</a>' % (user, user)
+#             blog = blogs[user]
+#             print >> retval, self.navigation(user, blog, '/%s' % user, n_links)
+#             print >> retval, '</div>'
+
+#         return self.render(request, retval.getvalue(), feedtitle=self.site_name)
 
     def navigation(self, user, blog, path, n_links, n_char=80):
         prefs = self.users[user].settings
@@ -848,7 +858,7 @@ class BitsierBlog(BitsyBlog):
         request.environ['data'] = { 'site_name': self.site_name,
                                     'request': request,
                                     'link': self.link,
-                                    'escape': cgi.escape }
+                                    'logo': self.logo(request) }
 
         ### user space
         user, path = self.userpath(request)
