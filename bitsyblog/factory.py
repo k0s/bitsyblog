@@ -15,9 +15,6 @@ def factory(global_conf, **app_conf):
     secret = app_conf.get('secret', 'secret')
     return BitsyAuth(HTTPExceptionHandler(app), global_conf, app.passwords, app.newuser, 'bitsyblog', secret)
 
-# TODO: use wsgifilter.proxyapp.DebugHeaders to debug the headers apache
-# doesn't like
-
 def bitsierfactory(global_conf, **app_conf):
     """make single-user bitsyblog"""
     config = [ 'file_dir', 'date_format', 'subject', 'n_links', 'help_file' ]
