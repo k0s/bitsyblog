@@ -795,14 +795,6 @@ class BitsyBlog(object):
         template = self.loader.load('post.html')
         return template.generate(**data).render()
 
-        retval = StringIO()
-        print >> retval, '<form action="/%s" method="post">' % self.user_url(request, user)
-        print >> retval, '<textarea cols="80" rows="25" name="form-post"></textarea><br/>'
-        print >> retval, self.privacy_settings()
-        print >> retval, '<input type="submit" name="submit" value="Post" />'
-        print >> retval, '</form>'
-        return self.render(request, retval.getvalue())
-
     def preferences_form(self, request, user):
         prefs = request.user.settings
         form = Form()
@@ -853,13 +845,6 @@ class BitsyBlog(object):
             body = '%s\n%s' % ( markup.p(markup.strong(message)), body )
         return self.render(request, body, title='preferences')
     
-    def privacy_settings(self, default='public'):
-        """HTML snippet for privacy settings"""
-        settings = (('public', 'viewable to everyone'),
-                    ('secret', 'viewable only to your friends'),
-                    ('private', 'viewable only to you'))
-        form = Form()
-        return form.radiobuttons('privacy', settings, checked=default, joiner=' ')
 
 class BitsierBlog(BitsyBlog):
     """single user version of bitsyblog"""
