@@ -1,0 +1,22 @@
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:py="http://genshi.edgewall.org/"
+      xmlns:xi="http://www.w3.org/2001/XInclude">
+  <head>
+    <title>post - ${user}</title>
+<!--    <link href="${link(request, 'css/site.css')}" type="text/css" rel="stylsheet" title="Default"/> -->
+  </head>
+  <body>
+    <xi:include href="navigation.html" />
+    
+    <form action="${user_url(request, user)}" method="post">
+      <textarea cols="80" rows="25" name="form-post">${''}</textarea><br/>
+      <span title="viewable to everyone">public<input checked="checked" type="radio" name="privacy" value="public"/></span>
+      <span title="viewable only to your friends">secret<input type="radio" name="privacy" value="secret"/></span>
+      <span title="viewable only to you">private<input type="radio" name="privacy" value="private"/></span>
+      <input type="submit" name="submit" value="Post"/>
+    </form>
+  </body>
+</html>

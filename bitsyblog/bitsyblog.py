@@ -783,6 +783,18 @@ class BitsyBlog(object):
     ### forms and accompanying display
 
     def form_post(self, request, user):
+
+        # genshi data
+        self.site_nav(request)
+        data = request.environ['data']
+        data['user'] = user
+        data['stylesheets'] = self.stylesheets(request)
+        data['user_url'] = self.user_url
+
+        # render the template
+        template = self.loader.load('post.html')
+        return template.generate(**data).render()
+
         retval = StringIO()
         print >> retval, '<form action="/%s" method="post">' % self.user_url(request, user)
         print >> retval, '<textarea cols="80" rows="25" name="form-post"></textarea><br/>'

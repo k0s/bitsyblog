@@ -187,7 +187,7 @@ class BitsyAuthInnerWare(object):
     def login_form(self, referer=None, action=None):
         if action is None:
             action = self.urls['login']
-        form = Form(action=action, submit='Login')
+        form = Form(action='', submit='Login')
         form.add_element('textfield', 'Name', input_name='username')
         form.add_element('password', 'Password', input_name='password')
         if referer is not None:
