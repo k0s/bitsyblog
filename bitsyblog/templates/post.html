@@ -6,7 +6,12 @@
       xmlns:xi="http://www.w3.org/2001/XInclude">
   <head>
     <title>post - ${user}</title>
-<!--    <link href="${link(request, 'css/site.css')}" type="text/css" rel="stylsheet" title="Default"/> -->
+    <py:for each="index, (href, sheet) in enumerate(stylesheets)">
+      <link href="${href}"
+            type="text/css" 
+            rel="${index and 'alternate stylesheet' or 'stylesheet'}"
+            title="${sheet}"/>
+    </py:for>
   </head>
   <body>
     <xi:include href="navigation.html" />
