@@ -98,6 +98,13 @@ class BitsyBlog(object):
 
     def __call__(self, environ, start_response):
         request = Request(environ)
+
+        # GENSHI: data dictionary
+        request.environ['data'] = { 'site_name': self.site_name,
+                                    'request': request,
+                                    'link': self.link,
+                                    'logo': self.logo(request) }
+
         res = self.response_functions.get(request.method, self.error())(request)
         return res(environ, start_response)
 
@@ -235,12 +242,6 @@ class BitsyBlog(object):
         display the blog or respond to a get request
         """
 
-        # GENSHI: data dictionary
-        request.environ['data'] = { 'site_name': self.site_name,
-                                    'request': request,
-                                    'link': self.link,
-                                    'logo': self.logo(request) }
-
         # front matter of the site
         index = self.get_index(request)
         if index is not None:
@@ -255,12 +256,6 @@ class BitsyBlog(object):
         """
         write a blog entry and other POST requests
         """
-
-        # GENSHI: data dictionary
-        request.environ['data'] = { 'site_name': self.site_name,
-                                    'request': request,
-                                    'link': self.link,
-                                    'logo': self.logo(request) }
         
         # find user + path
         user, path = self.userpath(request)
@@ -833,12 +828,6 @@ class BitsierBlog(BitsyBlog):
     """single user version of bitsyblog"""
 
     def get(self, request):
-
-        # GENSHI: global data dictionary
-        request.environ['data'] = { 'site_name': self.site_name,
-                                    'request': request,
-                                    'link': self.link,
-                                    'logo': self.logo(request) }
 
         ### user space
         user, path = self.userpath(request)
