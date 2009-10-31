@@ -260,11 +260,13 @@ class BitsyBlog(object):
         user, path = self.userpath(request)
 
         # check to make sure the user is authenticated
+        # and is the resource owner
         check = self.check_user(user, request)
         if check is not None:
             return check
 
         if len(path):
+
             if path == [ 'preferences' ]:
             
                 # make the data look like we want
