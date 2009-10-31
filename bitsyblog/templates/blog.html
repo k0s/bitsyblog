@@ -23,7 +23,7 @@
       
     <!-- blog navigation -->
     <div class="navigation"
-         py:if="n_links == 0 or len(blog) &gt; 1"
+         py:if="n_links and len(blog) &gt; 1"
          py:with="_n_links = (n_links != -1) and n_links or len(blog)">
       <ul>
         <li py:for="index in range(_n_links)"
