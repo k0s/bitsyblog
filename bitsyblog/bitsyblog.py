@@ -607,7 +607,6 @@ class BitsyBlog(object):
     def restructuredText(self, string):
         """renders a string with restructured text"""
 
-        origstring = string
         settings = { 'report_level': 5 }
         string = string.strip()
         try:
