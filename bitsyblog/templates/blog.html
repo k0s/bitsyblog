@@ -8,6 +8,7 @@
   <head>
     <title>${user} - ${site_name}</title>
 
+    <!-- stylesheets -->
     <py:for each="index, (href, sheet) in enumerate(stylesheets)">
       <link href="${href}"
             type="text/css" 
@@ -15,8 +16,9 @@
             title="${sheet}"/>
     </py:for>
 
-    <link rel="alternate" type="application/rss+xml" title="blog - ${user}" href="${user_url(request, user, 'rss')}"/>
-
+    <!-- feeds -->
+    <link rel="alternate" type="application/rss+xml" title="blog - ${user} - RSS" href="${user_url(request, user, 'rss')}"/>
+    <link rel="alternate" type="application/atom+xml" title="blog - ${user} - Atom" href="${user_url(request, user, 'atom')}"/>
   </head>
 
   <body>

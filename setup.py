@@ -1,7 +1,7 @@
 from setuptools import setup, find_packages
 import sys, os
 
-version = '1.1.1'
+version = '2.0'
 
 try:
     description = file('README.txt').read()
@@ -33,10 +33,10 @@ setup(name='bitsyblog',
           'python-dateutil',
           'markup',
           'skimpygimpy',
-          'lxml',
           'PyRSS2Gen',
           'docutils',
           'genshi',
+#          'lxml',
       ],
       dependency_links=[ 
         'https://svn.openplans.org/svn/standalone/markup#egg=markup',

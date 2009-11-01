@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:py="http://genshi.edgewall.org/">
+
+  <py:choose test="bool(author)">
+    <py:when test="True">
+      <title>${author}'s blog</title>
+      <link href="${user_url(request, author)}"/>
+    </py:when>
+
+    <py:otherwise>
+      <title>${site_name} - atom</title>
+      <link href="${request.application_url}"/>
+    </py:otherwise>
+  </py:choose>
+
+  <updated>${date}</updated>
+
+  <entry py:for="entry in blog">
+    <title>${entry.title()}</title>
+    <link href="${permalink(request, entry)}"/>
+    <updated>${entry.date.isoformat()}</updated>
+    <summary>${entry.body}</summary>
+  </entry>
+</feed>
