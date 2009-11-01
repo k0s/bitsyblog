@@ -114,6 +114,7 @@ class BitsyBlog(object):
         return res
 
     def logo(self, request):
+        """link to the logo"""
         _logo = 'bitsyblog.png' # TODO: should go to self.logo 
         logo = os.path.join(self.file_dir, _logo)
         if os.path.exists(logo):
@@ -338,7 +339,6 @@ class BitsyBlog(object):
             datestamp = utils.datestamp(dates[i])
             self.blog.post(user, datestamp, entries[i], 'public')
         
-        # TODO: redirect to index page
         return exc.HTTPOk("%s posts blogged" % len(entries))
 
 
@@ -400,7 +400,7 @@ class BitsyBlog(object):
             name = None
         return name, path
 
-    ### methods 
+    ### methods for linking and URLs
 
     def link(self, request, path='', permanant=False):
         if isinstance(path, basestring):
@@ -515,7 +515,7 @@ class BitsyBlog(object):
         # get the blog
         return self.blog.entries(user, allowed, *path)
 
-    ### methods that write HTML
+    ### methods for markup
 
     def stylesheets(self, request):
         user = getattr(request, 'user', None)
@@ -723,7 +723,7 @@ class BitsyBlog(object):
         print >> retval, '</feed>'
         return retval.getvalue()
 
-    ### forms and accompanying display
+    ### forms
 
     def form_post(self, request, user):
 
