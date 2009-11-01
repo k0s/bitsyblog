@@ -404,7 +404,7 @@ class BitsyBlog(object):
 
     ### methods 
 
-    def link(self, request, path=(), permanant=False):
+    def link(self, request, path='', permanant=False):
         if isinstance(path, basestring):
             path = [ path ]
         path = [ i.strip('/') for i in path ]
@@ -556,7 +556,7 @@ class BitsyBlog(object):
     def site_nav(self, request):
         """returns HTML for site navigation"""
 
-        links = [(self.link(request), '/'), ]
+        links = [(self.link(request), '/')]
         user = self.authenticated(request)
         if user:
             links.extend([(self.user_url(request, user), user),
