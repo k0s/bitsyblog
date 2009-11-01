@@ -12,5 +12,25 @@
     <xi:include href="navigation.html" />
     
     <h1 py:if="logo"><img src="${logo}" alt="${site_name}"/></h1>
+
+    <div py:for="user in users"
+         py:with="blog = blogs[user]; date_format = date_formats[user]"
+         class="user" id="${user}">
+
+      <a href="${user_url(request, user)}">${user}</a>
+
+      <div class="navigation"
+           py:if="n_links and len(blog) &gt; 1"
+           py:with="_n_links = (n_links != -1) and min(n_links,len(blog)) or len(blog)">
+        <ul>
+          <li py:for="index in range(_n_links)"
+              py:with="synopsis = blog[index].title()">
+            <a href="#${blog[index].datestamp()}">${blog[index].date.strftime(date_format)}</a><py:if test="synopsis">: ${synopsis}</py:if>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
   </body>
 </html>
