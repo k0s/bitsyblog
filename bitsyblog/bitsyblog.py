@@ -13,8 +13,7 @@ roles = { 'public': ( 'public', ),
 
 ### imports
 
-import dateutil.parser  # XXX separate, for now
-import parser # bitsyblog dateutil parser
+import dateutil.parser
 
 import cgi
 import datetime
@@ -818,6 +817,7 @@ class BitsyBlog(object):
         data['users'] = [ i for i in list(self.users.users()) 
                           if i != user ]
         data['message'] = message
+        data['errors'] = errors or {}
 
         # render the template
         template = self.loader.load('preferences.html')

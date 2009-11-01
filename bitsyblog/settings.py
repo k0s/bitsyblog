@@ -1,6 +1,6 @@
 """user settings / preferences"""
 
-import parser # dateutils.parser with mods to retain strftime format
+import parser # bitsyblog dateutils.parser with mods to retain strftime format
 import urllib2
 import utils
 

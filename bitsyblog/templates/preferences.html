@@ -34,6 +34,9 @@
           <td>
             <input type="text" name="Date format" value="${now}" size="22"/>
           </td>
+          <td class="error" py:if="'Date format' in errors">
+            ${errors['Date format']}
+          </td>
         </tr>
 
         <tr>
@@ -60,6 +63,9 @@
         <tr>
           <td><span title="upload a CSS file to theme your webpage"><strong>CSS file:</strong></span></td>
           <td><input type="file" name="CSS file"/></td>
+          <td class="error" py:if="'CSS file' in errors">
+            ${errors['CSS file']}
+          </td>
         </tr>
 
         <tr py:if="users">
