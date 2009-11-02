@@ -10,10 +10,10 @@ def factory(global_conf, **app_conf):
     key_str = 'bitsyblog.%s'
     args = dict([ (key, app_conf[ key_str % key]) for key in config
                   if app_conf.has_key(key_str % key) ])
-
     app = BitsyBlog(**args)
     secret = app_conf.get('secret', 'secret')
     return BitsyAuth(HTTPExceptionHandler(app), global_conf, app.passwords, app.newuser, 'bitsyblog', secret)
+
 
 def bitsierfactory(global_conf, **app_conf):
     """make single-user bitsyblog"""
@@ -21,7 +21,6 @@ def bitsierfactory(global_conf, **app_conf):
     key_str = 'bitsyblog.%s'
     args = dict([ (key, app_conf[ key_str % key]) for key in config
                   if app_conf.has_key(key_str % key) ])
-
     user = app_conf['bitsyblog.user']
     app = BitsierBlog(**args)
     app.user = user
