@@ -20,7 +20,6 @@ import datetime
 import docutils
 import docutils.core
 import inspect
-import markup
 import os
 import PyRSS2Gen
 import re
@@ -33,8 +32,6 @@ from docutils.utils import SystemMessage
 from genshi.builder import Markup
 from genshi.template import TemplateLoader
 #from lxml import etree
-from markup.form import Form
-from paste.fileapp import FileApp
 from pkg_resources import resource_filename
 from urlparse import urlparse
 from user import FilespaceUsers
