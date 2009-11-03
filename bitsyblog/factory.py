@@ -1,4 +1,4 @@
-from bitsyauth import BitsyAuth
+from bitsyauth.bitsyauth import BitsyAuth
 from bitsyblog import BitsyBlog, BitsierBlog
 from getpass import getpass 
 from paste.httpexceptions import HTTPExceptionHandler
