@@ -1,7 +1,7 @@
 from setuptools import setup, find_packages
 import sys, os
 
-version = '2.0'
+version = '2.1'
 
 try:
     description = file('README.txt').read()
@@ -31,17 +31,14 @@ setup(name='bitsyblog',
           'Paste',
           'PasteScript',
           'python-dateutil',
-          'markup',
-          'skimpygimpy',
           'PyRSS2Gen',
           'docutils',
           'genshi',
+          'bitsyauth'
 #          'lxml',
       ],
       dependency_links=[ 
-        'https://svn.openplans.org/svn/standalone/markup#egg=markup',
         'http://svn.pythonpaste.org/Paste/trunk#egg=Paste',
-        'http://downloads.sourceforge.net/skimpygimpy/skimpyGimpy_1_3.zip#egg=skimpygimpy',
         'http://www.dalkescientific.com/Python/PyRSS2Gen-1.0.0.tar.gz#egg=PyRSS2Gen'
         ],
       entry_points="""
