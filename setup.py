@@ -43,6 +43,9 @@ setup(name='bitsyblog',
         ],
       entry_points="""
       # -*- Entry points: -*-
+      [console_scripts]
+      blog = bitsyblog.blogme:main
+
       [paste.app_factory]
       main = bitsyblog.factory:factory
       """,
