@@ -25,5 +25,7 @@ def date(datestamp):
         datestamp = datestamp[len(i):]
     return datetime.datetime(*retval)
 
-def datestamp(date):
+def datestamp(date=None):
+    if date is None:
+        date = datetime.datetime.now()
     return date.strftime(timestamp)
