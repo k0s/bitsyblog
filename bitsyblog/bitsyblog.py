@@ -403,6 +403,8 @@ class BitsyBlog(object):
     def link(self, request, path='', permanant=False):
         if isinstance(path, basestring):
             path = [ path ]
+        if not path:
+            path = ['']
         path = [ i.strip('/') for i in path ]
         if permanant:
             application_url = request.application_url
