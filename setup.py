@@ -1,7 +1,7 @@
 from setuptools import setup, find_packages
 import sys, os
 
-version = '2.2.1'
+version = '2.3'
 
 try:
     description = file('README.txt').read()
