@@ -22,3 +22,4 @@ TODO
    - commenting
    - tagging
 
+ * should have '?format=text' for returning the raw text
