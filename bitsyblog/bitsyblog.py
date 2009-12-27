@@ -31,7 +31,6 @@ from cStringIO import StringIO
 from docutils.utils import SystemMessage
 from genshi.builder import Markup
 from genshi.template import TemplateLoader
-#from lxml import etree
 from pkg_resources import resource_filename
 from urlparse import urlparse
 from user import FilespaceUsers
@@ -53,6 +52,7 @@ class BitsyBlog(object):
                  'subject': '[ %(date)s ]:',
                  'n_links': 5, # number of links for navigation
                  'site_name': 'bitsyblog',
+                 'header': None,
                  'auto_reload': 'True',
                  'help_file': None,
                  }
@@ -78,14 +78,16 @@ class BitsyBlog(object):
         self.loader = TemplateLoader(resource_filename(__name__, 'templates'),
                                      auto_reload=self.auto_reload.lower()=='true')
 
-        # static file renderer
-
         # helpfile
         if self.help_file and os.path.exists(self.help_file):
             help = file(self.help_file).read()
             self.help = docutils.core.publish_string(help,
                                                      writer_name='html',
                                                      settings_overrides={'report_level': 5})
+
+        # header
+        if self.header:
+            self.header = Markup(self.header)
 
         # for BitsyAuth
         self.newuser = self.users.new
@@ -100,6 +102,7 @@ class BitsyBlog(object):
                                     'request': request,
                                     'link': self.link,
                                     'logo': self.logo(request),
+                                    'header': self.header,
                                     'user_url': self.user_url,
                                     'permalink': self.permalink }
 
