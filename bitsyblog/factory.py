@@ -4,7 +4,14 @@ from getpass import getpass
 from paste.httpexceptions import HTTPExceptionHandler
 
 # accepted configuration keys, e.g. 'bitsyblog.file_dir'
-config = [ 'file_dir', 'date_format', 'subject', 'n_links', 'help_file', 'header', 'template_directories' ]
+config = set(['file_dir', 
+              'date_format', 
+              'subject', 
+              'n_links', 
+              'help_file', 
+              'header', 
+              'template_directories', 
+              'feed_items'])
 
 def factory(global_conf, **app_conf):
     """make bitsyauth app and wrap it in middleware"""
