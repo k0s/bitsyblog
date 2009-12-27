@@ -8,7 +8,10 @@ TODO
 
  * edit posts TTW
  
- * User preference:  number of links to display in nav by default
+ * User preference:  
+   - number of links to display in nav by default
+   - how many links based on month, year (probably via a redirect)
+   - how many characters to display in the summary div
 
  * How many posts to display by default at '/%(user)' ? 
    - there should be a preference for what to display by default (this
