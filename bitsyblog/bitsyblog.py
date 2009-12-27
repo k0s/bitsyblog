@@ -53,6 +53,7 @@ class BitsyBlog(object):
                  'n_links': 5, # number of links for navigation
                  'site_name': 'bitsyblog',
                  'header': None,
+                 'template_directories': '',
                  'auto_reload': 'True',
                  'help_file': None,
                  }
@@ -75,8 +76,13 @@ class BitsyBlog(object):
         self.cooker = self.restructuredText
 
         # template renderer
-        self.loader = TemplateLoader(resource_filename(__name__, 'templates'),
-                                     auto_reload=self.auto_reload.lower()=='true')
+        self.auto_reload = self.auto_reload.lower()=='true'
+        self.template_directories = self.template_directories.split() # no spaces in directory names, for now
+        assert sum([os.path.isdir(directory) for directory in self.template_directories]) == len(self.template_directories)
+        self.template_directories.append(resource_filename(__name__, 'templates'))
+        self.loader = TemplateLoader(self.template_directories,
+                                     auto_reload=self.auto_reload)
+                                     
 
         # helpfile
         if self.help_file and os.path.exists(self.help_file):
