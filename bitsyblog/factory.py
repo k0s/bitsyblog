@@ -20,7 +20,12 @@ def factory(global_conf, **app_conf):
                   if app_conf.has_key(key_str % key) ])
     app = BitsyBlog(**args)
     secret = app_conf.get('secret', 'secret')
-    return BitsyAuth(HTTPExceptionHandler(app), global_conf, app.passwords, app.newuser, 'bitsyblog', secret)
+    return BitsyAuth(HTTPExceptionHandler(app), 
+                     global_conf,
+                     app.passwords,
+                     app.newuser,
+                     'bitsyblog', 
+                     secret)
 
 
 def bitsierfactory(global_conf, **app_conf):
@@ -32,7 +37,12 @@ def bitsierfactory(global_conf, **app_conf):
     app = BitsierBlog(**args)
     app.user = user
     secret = app_conf.get('secret', 'secret')
-    auth = BitsyAuth(HTTPExceptionHandler(app), global_conf, app.passwords, newuser=None, site='bitsyblog', secret=secret)
+    auth = BitsyAuth(HTTPExceptionHandler(app),
+                     global_conf,
+                     app.passwords,
+                     newuser=None,
+                     site=app_conf.get('site', 'bitsyblog'),
+                     secret=secret)
     if not user in app.users:
         pw = getpass('Enter password for %s: ' % user)
         app.newuser(user, auth.hash(app.user, pw))

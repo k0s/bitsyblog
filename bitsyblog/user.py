@@ -2,7 +2,7 @@ import os
 import random
 import settings
 import shutil
-from bitsyblog import roles
+from roles import roles
 from webob import exc
 
 class BitsyUser(object):
@@ -44,7 +44,6 @@ class BitsyUsers(object):
         return passwords
 
     ### interface methods to be specified by the child class
-
     def new(self, name, password):
         """create a new user"""
 

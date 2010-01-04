@@ -6,11 +6,6 @@ else can claim to be
 
 ### global variables
 
-# who can view which blog posts
-roles = { 'public': ( 'public', ),
-          'friend': ( 'public', 'secret' ),
-          'author': ( 'public', 'secret', 'private' ), }
-
 ### imports
 
 import dateutil.parser
@@ -35,8 +30,9 @@ from paste.fileapp import FileApp
 from pkg_resources import resource_filename
 from StringIO import StringIO
 from urlparse import urlparse
-from user import FilespaceUsers
 from webob import Request, Response, exc
+
+from roles import roles
 
 ### exceptions
 
@@ -74,6 +70,8 @@ class BitsyBlog(object):
                                     }
         
         # abstract attributes
+        from user import FilespaceUsers
+
         self.users = FilespaceUsers(self.file_dir)
         self.blog = FileBlog(self.file_dir)
         self.cooker = self.restructuredText
