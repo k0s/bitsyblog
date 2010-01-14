@@ -133,11 +133,15 @@ def main(args=sys.argv[1:]):
     authhandler.add_password('bitsyblog', url, options.user, options.password)
     opener = urllib2.build_opener(authhandler)
     urllib2.install_opener(opener)
-    try:
-        url = urllib2.urlopen(url, data=msg)
-        print url.url # print the blog post's url
-    except urllib2.HTTPError, e:
-        print e
+    attempts = 5
+    for i in range(attempts):
+        try:
+            connection = urllib2.urlopen(url, data=msg)
+            print connection.url # print the blog post's url
+            break
+        except urllib2.HTTPError, e:
+            import pdb; pdb.set_trace()
+            print e
 
 if __name__ == '__main__':
     main()
