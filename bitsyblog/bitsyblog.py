@@ -639,7 +639,7 @@ class BitsyBlog(object):
         string = string.strip()
         try:
             
-            parts = docutils.core.publish_parts(string.strip(),
+            parts = docutils.core.publish_parts(string,
                                                 writer_name='html',
                                                 settings_overrides=settings)
             body = parts['body']
