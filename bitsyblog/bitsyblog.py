@@ -80,7 +80,10 @@ class BitsyBlog(object):
         # template renderer
         self.auto_reload = self.auto_reload.lower()=='true'
         self.template_directories = self.template_directories.split() # no spaces in directory names, for now
-        assert sum([os.path.isdir(directory) for directory in self.template_directories]) == len(self.template_directories)
+
+        for directory in self.template_directories:
+            assert os.path.isdir(directory), "Bitsyblog template directory %s does not exist!" % directory
+        
         self.template_directories.append(resource_filename(__name__, 'templates'))
         self.loader = TemplateLoader(self.template_directories,
                                      auto_reload=self.auto_reload)
