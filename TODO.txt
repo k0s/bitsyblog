@@ -1,6 +1,9 @@
 TODO
 ----
 
+ * bitsyblog only has one fundamental event: add blog post. Make this
+   an extension point to do horrible things like mirroring to twitter.
+
  * DELETE posts (since browsers don't delete, maybe a POST request to
    /k0s/20080302221048 might have to be used)
 
