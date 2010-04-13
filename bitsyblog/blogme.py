@@ -139,9 +139,11 @@ def main(args=sys.argv[1:]):
             connection = urllib2.urlopen(url, data=msg)
             print connection.url # print the blog post's url
             break
-        except urllib2.HTTPError, e:
-            import pdb; pdb.set_trace()
-            print e
+        except (urllib2.HTTPError, urllib2.URLError), e:
+            continue
+    else:
+        print >> sys.stderr, e
+        print msg
 
 if __name__ == '__main__':
     main()
