@@ -646,7 +646,7 @@ class BitsyBlog(object):
                                                 writer_name='html',
                                                 settings_overrides=settings)
             body = parts['body']
-        except SystemMessage, e:
+        except (SystemMessage, UnicodeError), e:
             lines = [ cgi.escape(i.strip()) for i in string.split('\n') ]
             body = '<br/>\n'.join(lines)
             
