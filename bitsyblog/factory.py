@@ -4,15 +4,16 @@ from getpass import getpass
 from paste.httpexceptions import HTTPExceptionHandler
 
 # accepted configuration keys, e.g. 'bitsyblog.file_dir'
-config = set(['file_dir', 
-              'date_format', 
-              'subject', 
-              'n_links', 
-              'help_file', 
-              'header', 
-              'template_directories', 
-              'feed_items',
-              ])
+config = set(BitsyBlog.defaults.keys())
+# config = set(['file_dir', 
+#               'date_format', 
+#               'subject', 
+#               'n_links', 
+#               'help_file', 
+#               'header', 
+#               'template_directories', 
+#               'feed_items',
+#               ])
 
 def get_args(app_conf):
     """return arguments for bitsyblog and its handlers"""

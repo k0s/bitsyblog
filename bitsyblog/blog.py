@@ -148,7 +148,7 @@ class FileBlog(Blog):
     def post(self, user, datestamp, body, privacy):
         blog = file(self.location(user, privacy, datestamp), 'w')
         print >> blog, body
-        return Blog.post(user, datestamp, body, privacy)
+        return Blog.post(self, user, datestamp, body, privacy)
 
     def delete(self, user, datestamp):
         for permission in 'public', 'secret', 'private':
