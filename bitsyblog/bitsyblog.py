@@ -27,6 +27,7 @@ from docutils.utils import SystemMessage
 from genshi.builder import Markup
 from genshi.template import TemplateLoader
 from paste.fileapp import FileApp
+from pkg_resources import iter_entry_points
 from pkg_resources import resource_filename
 from StringIO import StringIO
 from urlparse import urlparse
@@ -73,7 +74,7 @@ class BitsyBlog(object):
         from user import FilespaceUsers
 
         self.users = FilespaceUsers(self.file_dir)
-        self.blog = FileBlog(self, self.file_dir)
+        self.blog = FileBlog(self.file_dir)
         self.cooker = self.restructuredText
         self.feed_items = int(self.feed_items)
 
@@ -112,7 +113,7 @@ class BitsyBlog(object):
               handler = entry_point.load()(self, **handler_args.get(entry_point.name, {}))
               self.handlers.append(handler)
           except:
-              print 'Cant load entry point %s' entry_point.name 
+              print 'Cant load entry point %s' % entry_point.name 
               continue
 
 

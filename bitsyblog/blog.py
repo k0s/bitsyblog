@@ -79,7 +79,7 @@ class Blog(object):
 
     def post(self, user, date, text, privacy):
         """post a new blog entry"""
-        return BlogEntry(date, text, privacy, user):
+        return BlogEntry(date, text, privacy, user)
 
     def delete(self, user, datestamp):
         """remove a blog entry"""

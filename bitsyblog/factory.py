@@ -23,7 +23,7 @@ def get_args(app_conf):
         if key.startswith(key_str):
             key = key.split(key_str, 1)[-1]
             if key in config:
-                bitysblog_args[key] = value
+                bitsyblog_args[key] = value
         else:
             if '.' in key:
                 section, key = key.split('.', 1)
@@ -33,7 +33,7 @@ def get_args(app_conf):
 def factory(global_conf, **app_conf):
     """make bitsyauth app and wrap it in middleware"""
     bitsyblog_args, handler_args = get_args(app_conf)
-    app = BitsyBlog(**args)
+    app = BitsyBlog(bitsyblog_args, handler_args)
     secret = app_conf.get('secret', 'secret')
     return BitsyAuth(HTTPExceptionHandler(app), 
                      global_conf,
@@ -47,7 +47,7 @@ def bitsierfactory(global_conf, **app_conf):
     """make single-user bitsyblog"""
     bitsyblog_args, handler_args = get_args(app_conf)
     user = app_conf['bitsyblog.user'] # ensure this exist
-    app = BitsierBlog(**args)
+    app = BitsierBlog(bitsyblog_args, handler_args)
     app.user = user
     secret = app_conf.get('secret', 'secret')
     auth = BitsyAuth(HTTPExceptionHandler(app),
