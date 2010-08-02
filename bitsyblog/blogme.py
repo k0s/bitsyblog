@@ -68,6 +68,7 @@ def main(args=sys.argv[1:]):
         f = file(options.file, 'w')
         print >> f, msg
         f.close()
+        print os.path.abspath(options.file)
         sys.exit(0)
 
     # parse dotfile config
