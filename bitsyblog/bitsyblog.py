@@ -345,7 +345,10 @@ class BitsyBlog(object):
         # fire event handlers
         # XXX could be done asynchronously
         for handler in self.handlers:
+          try:
             handler(blog_entry, location)
+          except:
+            pass
 
         # point the user at the post
         return exc.HTTPSeeOther("Post blogged by bitsy", location=location)
