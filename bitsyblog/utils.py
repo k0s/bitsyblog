@@ -1,5 +1,6 @@
 """utlity functions for bitsyblog"""
 
+import cgi
 import datetime
 import os
 import urllib
@@ -8,6 +9,22 @@ import urllib2
 # format to uniquely label blog posts
 timeformat = ( 'YYYY', 'MM', 'DD', 'HH', 'MM', 'SS' )
 timestamp = '%Y%m%d%H%M%S' # strftime representation
+
+def ReST2html(string):
+    """renders a string with restructured text"""
+    
+    settings = { 'report_level': 5 }
+    string = string.strip()
+    try:
+            
+        parts = docutils.core.publish_parts(string,
+                                            writer_name='html',
+                                            settings_overrides=settings)
+        body = parts['body']
+    except (SystemMessage, UnicodeError), e:
+        lines = [ cgi.escape(i.strip()) for i in string.split('\n') ]
+        body = '<br/>\n'.join(lines)
+    return body
 
 def validate_css(css):
     """use a webservice to determine if the argument is valid css"""    
