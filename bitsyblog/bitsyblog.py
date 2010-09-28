@@ -10,7 +10,6 @@ else can claim to be
 
 import dateutil.parser
 
-import cgi
 import datetime
 import docutils
 import docutils.core
@@ -27,6 +26,7 @@ from docutils.utils import SystemMessage
 from genshi.builder import Markup
 from genshi.template import TemplateLoader
 from paste.fileapp import FileApp
+from pkg_resources import iter_entry_points
 from pkg_resources import resource_filename
 from StringIO import StringIO
 from urlparse import urlparse
@@ -55,12 +55,13 @@ class BitsyBlog(object):
                  'auto_reload': 'True', # reload the genshi templates
                  'help_file': None, # help to display
                  'feed_items': 10, # number of RSS/atom items to display
+                 'post_handlers': '' # post handlers
                  }
 
 
     cooked_bodies = {}
 
-    def __init__(self, **kw):
+    def __init__(self, kw, handler_args):
         for key in self.defaults:
             setattr(self, key, kw.get(key, self.defaults[key]))
         self.n_links = int(self.n_links) # could be a string from the .ini
@@ -104,6 +105,18 @@ class BitsyBlog(object):
 
         # for BitsyAuth
         self.newuser = self.users.new
+
+        # post handlers
+        self.post_handlers = [ i for i in self.post_handlers.split() if i ]
+        self.handlers = [] # handlers for blog post event
+        for entry_point in iter_entry_points('bitsyblog.listeners'):
+          if entry_point.name in self.post_handlers:
+              try:
+                  handler = entry_point.load()(self, **handler_args.get(entry_point.name, {}))
+                  self.handlers.append(handler)
+              except:
+                  print 'Cant load entry point %s' % entry_point.name 
+                  raise
 
     ### methods dealing with HTTP
 
@@ -325,8 +338,16 @@ class BitsyBlog(object):
 
         # write the file
         now = utils.datestamp(datetime.datetime.now())
-        location = self.user_url(request, user, now)
-        self.blog.post(user, now, body, privacy)
+        location = self.user_url(request, user, now, permalink=True)
+        blog_entry = self.blog.post(user, now, body, privacy)
+
+        # fire event handlers
+        # XXX could be done asynchronously
+        for handler in self.handlers:
+          try:
+            handler(blog_entry, location)
+          except:
+            pass
 
         # point the user at the post
         return exc.HTTPSeeOther("Post blogged by bitsy", location=location)
@@ -429,7 +450,6 @@ class BitsyBlog(object):
         if permanant:
             application_url = request.application_url
         else:
-            
             application_url = urlparse(request.application_url)[2]
         path = [ application_url ] + list(path)
         return '/'.join(path)
@@ -636,21 +656,8 @@ class BitsyBlog(object):
         return buffer.getvalue()
                            
     def restructuredText(self, string):
-        """renders a string with restructured text"""
-
-        settings = { 'report_level': 5 }
-        string = string.strip()
-        try:
-            
-            parts = docutils.core.publish_parts(string,
-                                                writer_name='html',
-                                                settings_overrides=settings)
-            body = parts['body']
-        except (SystemMessage, UnicodeError), e:
-            lines = [ cgi.escape(i.strip()) for i in string.split('\n') ]
-            body = '<br/>\n'.join(lines)
-            
-
+        """renders a string with restructured text"""            
+        body = utils.ReST2html(string)
         retval = '<div class="blog-body">%s</div>' % body
         return retval
 

@@ -5,6 +5,7 @@ import utils
 
 from cStringIO import StringIO
 from glob import glob
+from pkg_resources import iter_entry_points
 
 class BlogEntry(object):
     """interface class for a blog entry"""
@@ -78,7 +79,7 @@ class Blog(object):
 
     def post(self, user, date, text, privacy):
         """post a new blog entry"""
-        
+        return BlogEntry(date, text, privacy, user)
 
     def delete(self, user, datestamp):
         """remove a blog entry"""
@@ -147,6 +148,7 @@ class FileBlog(Blog):
     def post(self, user, datestamp, body, privacy):
         blog = file(self.location(user, privacy, datestamp), 'w')
         print >> blog, body
+        return Blog.post(self, user, datestamp, body, privacy)
 
     def delete(self, user, datestamp):
         for permission in 'public', 'secret', 'private':
