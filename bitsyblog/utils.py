@@ -6,6 +6,11 @@ import os
 import urllib
 import urllib2
 
+import docutils
+import docutils.core
+
+from docutils.utils import SystemMessage
+
 # format to uniquely label blog posts
 timeformat = ( 'YYYY', 'MM', 'DD', 'HH', 'MM', 'SS' )
 timestamp = '%Y%m%d%H%M%S' # strftime representation

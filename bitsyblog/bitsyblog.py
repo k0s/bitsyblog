@@ -642,8 +642,12 @@ class BitsyBlog(object):
 
         # render the template
         template = self.loader.load('blog.html')
-        return template.generate(**data).render()
-
+        try:
+            return template.generate(**data).render()
+        except UnicodeDecodeError:
+            # TODO: better error handling
+            raise
+            
     def text_blog(self, blog):
         
         if len(blog) == 1:

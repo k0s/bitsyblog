@@ -17,13 +17,18 @@ class BlogEntry(object):
             self.user = user
 
     def title(self, characters=80):
+        
         if '\n' in self.body:
             lines = [i.strip() for i in self.body[:characters].split('\n')]
             if len(lines[0]) > characters:
-                return self.snippet(charachters)
-            if len(lines) > 1 and not lines[1]:
-                return lines[0]
-        return self.snippet(characters)
+                retval = self.snippet(charachters)
+            elif len(lines) > 1 and not lines[1]:
+                retval = lines[0]
+            else:
+                retval = self.snippet(characters)
+        else:
+            retval = self.snippet(characters)
+        return retval.decode('utf-8')
 
     def snippet(self, characters=80):
         if characters:
