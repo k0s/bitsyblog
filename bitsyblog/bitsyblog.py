@@ -4,8 +4,6 @@ this is the view class and is more bitsyblog than anything
 else can claim to be
 """
 
-### global variables
-
 ### imports
 
 import dateutil.parser
@@ -57,7 +55,6 @@ class BitsyBlog(object):
                  'feed_items': 10, # number of RSS/atom items to display
                  'post_handlers': '' # post handlers
                  }
-
 
     cooked_bodies = {}
 
@@ -787,6 +784,13 @@ class BitsyBlog(object):
 
 class BitsierBlog(BitsyBlog):
     """single user version of bitsyblog"""
+
+    defaults = BitsyBlog.defaults.copy()
+    defaults['user'] = None
+
+    def __init__(self, kw, handler_args):
+        BitsyBlog.__init__(self, kw, handler_args)
+        assert self.user, 'BitsierBlog: no user given'
 
     def get(self, request):
 
