@@ -562,7 +562,6 @@ class BitsyBlog(object):
         else:
             stylesheets = [(self.link(request, "css/site.css"), "Default")]
         return stylesheets
-        
 
     def site_nav(self, request):
         """returns HTML for site navigation"""
@@ -650,9 +649,10 @@ class BitsyBlog(object):
         except UnicodeDecodeError:
             # TODO: better error handling
             raise
-            
+
     def text_blog(self, blog):
-        
+        """raw text format of blog"""
+
         if len(blog) == 1:
             return blog[0].body.strip() + '\n'
 
@@ -661,15 +661,15 @@ class BitsyBlog(object):
             print >> buffer, '[ %s ]\n' % entry.date.strftime(self.date_format)
             print >> buffer, entry.body.strip() + '\n'
         return buffer.getvalue()
-                           
+
     def restructuredText(self, string):
-        """renders a string with restructured text"""            
+        """renders a string with restructured text"""
         body = utils.ReST2html(string)
         retval = '<div class="blog-body">%s</div>' % body
         return retval
 
 #         # XXX this should be reenabled if 'system-message's again appear in the markup
-#         try:            
+#         try:
 #             foo = etree.fromstring(retval)
 #         except etree.XMLSyntaxError:
 #             return retval
