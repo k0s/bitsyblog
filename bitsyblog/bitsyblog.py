@@ -611,8 +611,12 @@ class BitsyBlog(object):
     def cooked_entry(self, entry):
         """cook the entry"""
         if (entry.user, entry.datestamp()) not in self.cooked_bodies:
-           self.cooked_bodies[(entry.user, entry.datestamp())] = self.cooker(entry.body)
-        return self.cooked_bodies[(entry.user, entry.datestamp())]
+           self.cooked_bodies[(entry.user, entry.datestamp())] = (self.cooker(entry.body), entry.modified())
+        body, modified = self.cooked_bodies[(entry.user, entry.datestamp())]
+        if entry.modified() > modified:
+            body = self.cooker(entry.body)
+            self.cooked_bodies[(entry.user, entry.datestamp())] = (body, entry.modified())
+        return body
 
     def write_blog(self, user, blog, path, n_links, request):
         """return the user's blog in HTML"""

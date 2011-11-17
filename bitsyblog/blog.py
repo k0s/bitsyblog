@@ -1,5 +1,6 @@
 """blog interfaces to data for bitsy"""
 
+import datetime
 import os
 import utils
 
@@ -9,10 +10,11 @@ from pkg_resources import iter_entry_points
 
 class BlogEntry(object):
     """interface class for a blog entry"""
-    def __init__(self, date, body, privacy, user):
+    def __init__(self, date, body, privacy, user, modified=None):
         self.date = date
         self.body = body
         self.privacy = privacy
+        self._modified = modified
         if user is not None:
             self.user = user
 
@@ -48,6 +50,11 @@ class BlogEntry(object):
 
     def datestamp(self):
         return utils.datestamp(self.date)
+
+    def modified(self):
+        """returns the last modification date"""
+        return self._modified or self.datestamp()
+
 
 class Blog(object):
     """abstract class for a users' blog"""
@@ -102,19 +109,20 @@ class FileBlog(Blog):
         return file(self.location(user, permission, datestamp)).read()
 
     def get_entry(self, user, datestamp, permission):
-        return BlogEntry(utils.date(datestamp), 
+        modified = datetime.datetime.fromtimestamp(os.path.getmtime(self.location(user, permission, datestamp)))
+        return BlogEntry(utils.date(datestamp),
                          self.body(user, datestamp, permission),
-                         permission, user)
+                         permission, user, modified=modified)
 
     ### interfaces from Blog
 
-    def blog(self, user, permissions, number=None):        
+    def blog(self, user, permissions, number=None):
         entries = []
         for permission in permissions:
-            entries.extend([ (entry, permission) 
+            entries.extend([(entry, permission)
                              for entry in os.listdir(self.location(user, permission)) ])
         entries.sort(key=lambda x: x[0], reverse=True)
-        
+
         if number is not None:
             entries = entries[:number]
 
@@ -144,8 +152,8 @@ class FileBlog(Blog):
         # get the blog entries
         entries = []
         for permission in permissions:
-            entries.extend([ (os.path.split(entry)[-1], permission) 
-                             for entry in glob(os.path.join(self.location(user, permission), glob_expr)) ])
+            entries.extend([(os.path.split(entry)[-1], permission)
+                            for entry in glob(os.path.join(self.location(user, permission), glob_expr))])
         entries.sort(key=lambda x: x[0], reverse=True)
         return [ self.get_entry(user, x[0], x[1]) for x in entries ]
 
