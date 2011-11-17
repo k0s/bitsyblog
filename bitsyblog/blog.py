@@ -17,7 +17,7 @@ class BlogEntry(object):
             self.user = user
 
     def title(self, characters=80):
-        
+
         if '\n' in self.body:
             lines = [i.strip() for i in self.body[:characters].split('\n')]
             if len(lines[0]) > characters:
@@ -33,7 +33,6 @@ class BlogEntry(object):
     def snippet(self, characters=80):
         if characters:
             if len(self.body) > characters:
-                
 
                 text = ' '.join(self.body[:characters].split()[:-1])
                 if '\n' in text:

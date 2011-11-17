@@ -603,22 +603,25 @@ class BitsyBlog(object):
         data['blogs'] = blogs
         data['users'] = users
         data['date_formats'] = dict([(user, self.users[user].settings.get('Date format', self.date_format)) for user in users])
-        
+
         # render the template
         template = self.loader.load('index.html')
         return template.generate(**request.environ['data']).render()
 
-        
+    def cooked_entry(self, entry):
+        """cook the entry"""
+        if (entry.user, entry.datestamp()) not in self.cooked_bodies:
+           self.cooked_bodies[(entry.user, entry.datestamp())] = self.cooker(entry.body)
+        return self.cooked_bodies[(entry.user, entry.datestamp())]
+
     def write_blog(self, user, blog, path, n_links, request):
         """return the user's blog in HTML"""
 
-        # XXX probably should go elsewhere
+        # cook the entry
         for entry in blog:
-            if (user, entry.datestamp()) not in self.cooked_bodies:
-                self.cooked_bodies[(user, entry.datestamp())] = self.cooker(entry.body)
-            entry.cooked_body = Markup(self.cooked_bodies[(user, entry.datestamp())])
+            entry.cooked_body = Markup(self.cooked_entry(entry))
 
-        # site nav 
+        # site nav
         # XXX def site_nav() puts directly in request.environ['data']
         # should return instead
         self.site_nav(request)
