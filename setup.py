@@ -1,14 +1,14 @@
 from setuptools import setup, find_packages
 import sys, os
 
-version = '2.3.2'
+version = '2.4'
 
 try:
     description = file('README.txt').read()
 except IOError:
     description = """
 Meet bitsyblog.  Posting is done with a POST request, so while you can use
-a web form to do this, its just as easy to use curl, urllib, or anything else 
+a web form to do this, its just as easy to use curl, urllib, or anything else
 to post.
 """
 
@@ -37,7 +37,7 @@ setup(name='bitsyblog',
           'bitsyauth'
 #          'lxml',
       ],
-      dependency_links=[ 
+      dependency_links=[
         'http://svn.pythonpaste.org/Paste/trunk#egg=Paste',
         'http://www.dalkescientific.com/Python/PyRSS2Gen-1.0.0.tar.gz#egg=PyRSS2Gen'
         ],
