@@ -1,5 +1,5 @@
 """
-a tiny tiny blog.  
+a tiny tiny blog.
 this is the view class and is more bitsyblog than anything
 else can claim to be
 """
@@ -16,7 +16,7 @@ import os
 import PyRSS2Gen
 import re
 
-import utils 
+import utils
 
 from blog import FileBlog
 from cStringIO import StringIO
