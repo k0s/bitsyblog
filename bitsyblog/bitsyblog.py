@@ -156,15 +156,14 @@ class BitsyBlog(object):
         """returns material pertaining to the root of the site"""
 
         path = request.path_info.strip('/')
-        n_links = self.number_of_links(request)
+        n_posts = self.number_of_posts(request)
+        n_links = self.number_of_links(request, n_posts)
 
         ### the front page
         if not path:
             return Response(content_type='text/html', body=self.index(request, n_links))
 
         ### feeds
-
-        n_posts = self.number_of_posts(request)
 
         # site rss
         if path == 'rss':
@@ -204,6 +203,7 @@ class BitsyBlog(object):
 
         feed = None # not an rss/atom feed by default (flag)
         n_posts = self.number_of_posts(request, user)
+        n_links = self.number_of_links(request, n_posts, user)
 
         # special paths
         if path == [ 'post' ]:
@@ -258,8 +258,6 @@ class BitsyBlog(object):
         # reverse the blog if necessary
         if request.GET.get('sort') == 'forward':
             blog = list(reversed(blog))
-
-        n_links = self.number_of_links(request, user)
 
         # write the blog
         if request.GET.get('format') == 'text':
@@ -501,13 +499,11 @@ class BitsyBlog(object):
         if n_posts is not None:
             try:
                 n_posts = int(n_posts)
-                if n_links > 0 and n_links > n_posts:
-                    n_links = n_posts # don't display more links than posts
             except (TypeError, ValueError):
                 n_posts = None
         return n_posts
 
-    def number_of_links(self, request, user=None):
+    def number_of_links(self, request, n_posts=None, user=None):
         """return the number of links to display in the navigation"""
         n_links = request.GET.get('n')
         if n_links == 'all':
@@ -516,6 +512,8 @@ class BitsyBlog(object):
             n_links = int(n_links)
         except (TypeError, ValueError):
             n_links = self.n_links
+        if n_posts and n_links > 0 and n_links > n_posts:
+            n_links = n_posts # don't display more links than posts
         return n_links
 
     def get_blog(self, user, path, role='public', n_items=None):
