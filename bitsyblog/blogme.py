@@ -3,6 +3,7 @@
 command line blogger
 """
 
+import datetime
 import optparse
 import os
 import subprocess
@@ -144,9 +145,15 @@ def main(args=sys.argv[1:]):
             connection = urllib2.urlopen(url, data=msg)
             print connection.url # print the blog post's url
             break
-        except (urllib2.HTTPError, urllib2.URLError), e:
+        except (urllib2.HTTPError, urllib2.URLError, socket.error), e:
             continue
+        except:
+            print >> sys.stderr, "An error has occured:"
+            print >> sys.stderr, sys.exc_info() # XXX pretty crappy
+            break
     else:
+        with file('blog-%s.txt' % datetime.datetime.now().strftime("%Y%m%d"), 'w') as f:
+            f.write(msg)
         print >> sys.stderr, e
         print msg
 
