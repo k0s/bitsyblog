@@ -6,6 +6,7 @@ command line blogger
 import datetime
 import optparse
 import os
+import socket
 import subprocess
 import sys
 import tempfile
