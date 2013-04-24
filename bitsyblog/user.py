@@ -7,7 +7,7 @@ from webob import exc
 
 class BitsyUser(object):
     """interface class for a bitsyblog user"""
-    settings = {} 
+    settings = {}
     def __init__(self, name, password=''):
         self.name = name
         self.password = password
@@ -39,7 +39,7 @@ class BitsyUsers(object):
     def passwords(self):
         """returns a dictionary of { user: password }"""
         passwords = {}
-        for user in self.users():            
+        for user in self.users():
             passwords[user] = self.password(user)
         return passwords
 
@@ -124,13 +124,13 @@ class FilespaceUsers(BitsyUsers):
         print >> pw_file, password
 
         # setup entries structure for blog
-        entries = os.path.join(home, 'entries') 
+        entries = os.path.join(home, 'entries')
         os.mkdir(entries)
         for setting in roles['author']:
             os.mkdir(os.path.join(entries, setting))
 
         # setup user CSS
-        css_dir = os.path.join(home, 'css') 
+        css_dir = os.path.join(home, 'css')
         os.mkdir(css_dir)
         shutil.copyfile(os.path.join(self.directory, 'site.css'),
                         os.path.join(css_dir, 'default.css'))
@@ -159,7 +159,7 @@ class FilespaceUsers(BitsyUsers):
         if os.path.exists(filename):
             prefs = file(filename).read().split('\n')
             prefs = [ i for i in prefs if i.strip() ]
-            prefs = [ [ j.strip() for j in i.split(':', 1) ] 
+            prefs = [ [ j.strip() for j in i.split(':', 1) ]
                       for i in prefs if ':' in i]
             prefs = dict(prefs)
 
@@ -172,14 +172,13 @@ class FilespaceUsers(BitsyUsers):
 
         # CSS files
         prefs['CSS'] = self.css(name, prefs.get('Stylesheet'))
-        
+
         return prefs
 
     def write_settings(self, name, **kw):
         """write user settings to disk"""
-        
+
         # generic stuff; could factor out
-        
         newsettings = {}
         errors = {}
 
@@ -202,7 +201,7 @@ class FilespaceUsers(BitsyUsers):
             css_file = file(self.home(name, 'css', filename), 'w')
             print >> css_file, new_css['css']
             newsettings['CSS'] = filename.rsplit('.css', 1)[0]
-                
+
         prefs = self.settings(name)
         prefs.update(newsettings)
 

@@ -799,7 +799,7 @@ class BitsyBlog(object):
         # render the template
         template = self.loader.load('preferences.html')
         return template.generate(**data).render()
-            
+
 
 class BitsierBlog(BitsyBlog):
     """single user version of bitsyblog"""
