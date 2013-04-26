@@ -1,3 +1,7 @@
+"""
+module for bitsyblog users
+"""
+
 import os
 import random
 import settings
@@ -88,7 +92,7 @@ class FilespaceUsers(BitsyUsers):
 
     def css(self, user, default):
         css_dir = self.home(user, 'css')
-        css_files = [ i for i in os.listdir(css_dir) if i.endswith('.css') ]
+        css_files = [i for i in os.listdir(css_dir) if i.endswith('.css')]
         if default:
             default = '%s.css' % default
             try:
