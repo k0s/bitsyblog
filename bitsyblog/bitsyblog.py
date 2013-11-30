@@ -37,6 +37,7 @@ from roles import roles
 class BlogPathException(Exception):
     """exception when trying to retrieve the blog"""
 
+
 ### the main course
 
 class BitsyBlog(object):
@@ -123,6 +124,7 @@ class BitsyBlog(object):
                   print 'Cant load entry point %s' % entry_point.name
                   raise
 
+
     ### methods dealing with HTTP
 
     def __call__(self, environ, start_response):
@@ -137,7 +139,7 @@ class BitsyBlog(object):
                                     'user_url': self.user_url,
                                     'permalink': self.permalink }
 
-        res = self.response_functions.get(request.method, self.error())(request)
+        res = self.response_functions.get(request.method, self.method_not_allowed)(request)
         return res(environ, start_response)
 
     def get_response(self, text, content_type='text/html'):
@@ -384,10 +386,14 @@ class BitsyBlog(object):
         return exc.HTTPOk("%s posts blogged" % len(entries))
 
 
-    def error(self):
+    def method_not_allowed(self, request):
         """deal with non-supported methods"""
-        methods = ', '.join(self.response_functions.keys()[:1])
-        methods += ' and %s' % self.response_functions.keys()[-1]
+        allowed = self.response_functions.keys()
+        methods = ', '.join(allowed[:1])
+        methods += ((' and %s' % (allowed[-1]))
+                    if (len(allowed) > 1)
+                    else allowed[0]
+                    )
         return exc.HTTPMethodNotAllowed("Only %s operations are allowed" % methods)
 
     ### auth/auth functions
