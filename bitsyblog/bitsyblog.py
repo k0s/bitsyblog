@@ -29,13 +29,9 @@ from urlparse import urlparse
 from webob import Request, Response, exc
 
 
-### exceptions
-
 class BlogPathException(Exception):
     """exception when trying to retrieve the blog"""
 
-
-### the main course
 
 class BitsyBlog(object):
     """a very tiny blog"""
@@ -846,4 +842,3 @@ class BitsierBlog(BitsyBlog):
 
 
         request.environ['data']['links'] = links
-
