@@ -61,6 +61,7 @@ def basebitsierfactory(global_conf, bitsyblog_args, handler_args):
         app.newuser(user, auth.hash(app.user, pw))
     return auth
 
+
 def bitsierfactory(global_conf, **app_conf):
     """make single-user bitsyblog"""
     bitsyblog_args, handler_args = get_args(app_conf, BitsierBlog)
