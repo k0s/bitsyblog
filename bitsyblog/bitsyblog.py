@@ -254,9 +254,7 @@ class BitsyBlog(object):
         return Response(content_type=content_type, body=content)
 
     def get(self, request):
-        """
-        respond to a get request
-        """
+        """respond to a get request"""
 
         # front matter of the site
         index = self.get_index(request)
@@ -337,8 +335,8 @@ class BitsyBlog(object):
         for handler in self.handlers:
           try:
             handler(blog_entry, location)
-          except: # XXX bare except!
-            pass
+          except Exception as e: # XXX bare except!
+              print ("Error processing {}: {}".format(handler, e))
 
         # point the user at the post
         return exc.HTTPSeeOther("Post blogged by bitsy", location=location)
@@ -572,7 +570,7 @@ class BitsyBlog(object):
                           (self.user_url(request, user, 'preferences'), 'preferences'),
                           (self.link(request, 'logout'), 'logout')])
         else:
-            links.extend([(self.link(request, 'login'), 'login'), 
+            links.extend([(self.link(request, 'login'), 'login'),
                           (self.link(request, 'join'), 'join')])
 
         if hasattr(self, 'help'):

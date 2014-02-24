@@ -57,6 +57,8 @@ def basebitsierfactory(global_conf, bitsyblog_args, handler_args):
                      site=bitsyblog_args.get('site', 'bitsyblog'),
                      secret=secret)
     if not user in app.users:
+        # create a new user
+        # really, should go in CLI or what not
         pw = getpass('Enter password for %s: ' % user)
         app.newuser(user, auth.hash(app.user, pw))
     return auth

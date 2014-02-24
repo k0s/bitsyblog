@@ -36,7 +36,7 @@ class BitsyUsers(object):
     def __getitem__(self, user):
         """return a user"""
         if user not in self.users():
-            raise KeyError
+            raise KeyError("User '{}' not found".format(user))
         user = BitsyUser(user, self.password(user))
         user.settings = self.settings(user.name)
         return user
