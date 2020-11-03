@@ -15,6 +15,7 @@ from docutils.utils import SystemMessage
 timeformat = ( 'YYYY', 'MM', 'DD', 'HH', 'MM', 'SS' )
 timestamp = '%Y%m%d%H%M%S' # strftime representation
 
+
 def ReST2html(string):
     """renders a string with restructured text"""
 
@@ -25,10 +26,11 @@ def ReST2html(string):
                                             writer_name='html',
                                             settings_overrides=settings)
         body = parts['body']
-    except (SystemMessage, UnicodeError), e:
+    except (SystemMessage, UnicodeError) as e:
         lines = [ cgi.escape(i.strip()) for i in string.split('\n') ]
         body = '<br/>\n'.join(lines)
     return body
+
 
 def validate_css(css):
     """use a webservice to determine if the argument is valid css"""
