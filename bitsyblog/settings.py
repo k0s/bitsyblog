@@ -1,7 +1,7 @@
 """user settings / preferences"""
 
-import parser # bitsyblog dateutils.parser with mods to retain strftime format
-import utils
+from . import parser # bitsyblog dateutils.parser with mods to retain strftime format
+from . import utils
 
 
 class InvalidSettingError(Exception):
@@ -9,6 +9,7 @@ class InvalidSettingError(Exception):
 
 
 class Setting(object):
+
     def __init__(self, name, value=None):
         self.name = name
         self.value = value
