@@ -108,7 +108,7 @@ class BitsyBlog(object):
         # header
         if self.header:
             if os.path.exists(self.header):
-                self.header = file(self.header).read()
+                self.header = open(self.header).read()
             self.header = Markup(self.header)
 
         # for BitsyAuth
