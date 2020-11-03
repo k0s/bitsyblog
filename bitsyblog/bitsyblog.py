@@ -14,7 +14,7 @@ import inspect
 import os
 import PyRSS2Gen
 import re
-import utils
+from . import utils
 from .blog import FileBlog
 from .roles import roles
 from cStringIO import StringIO
