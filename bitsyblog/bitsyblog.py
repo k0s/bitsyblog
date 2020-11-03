@@ -114,7 +114,7 @@ class BitsyBlog(object):
                   handler = entry_point.load()(self, **handler_args.get(entry_point.name, {}))
                   self.handlers.append(handler)
               except:
-                  print 'Cant load entry point %s' % entry_point.name
+                  print('Cant load entry point %s' % entry_point.name)
                   raise
 
 
@@ -654,8 +654,8 @@ class BitsyBlog(object):
 
         buffer = StringIO()
         for entry in blog:
-            print >> buffer, '[ %s ]\n' % entry.date.strftime(self.date_format)
-            print >> buffer, entry.body.strip() + '\n'
+            buffer.write('[ {} ]\n\n'.format(entry.date.strftime(self.date_format)))
+            buffer.write('{}\n\n'.format(entry.body.strip())
         return buffer.getvalue()
 
     def restructuredText(self, string):
