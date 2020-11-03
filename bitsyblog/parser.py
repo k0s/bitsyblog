@@ -290,7 +290,7 @@ class parser:
         elif isinstance(info, parserinfo):
             self.info = info
         else:
-            raise TypeError, "Unsupported parserinfo type"
+            raise TypeError("Unsupported parserinfo type")
 
     def parse(self, timestr, default=None,
                     ignoretz=False, tzinfos=None,
