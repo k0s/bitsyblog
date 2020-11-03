@@ -4,7 +4,7 @@ import sys, os
 version = '2.4.5'
 
 try:
-    description = file('README.txt').read()
+    description = open('README.txt').read()
 except IOError:
     description = """
 Meet bitsyblog.  Posting is done with a POST request, so while you can use
