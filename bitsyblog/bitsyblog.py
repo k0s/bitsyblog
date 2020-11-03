@@ -225,9 +225,9 @@ class BitsyBlog(object):
         # get the blog
         try:
             blog = self.get_blog(user, path, role, n_items=n_posts)
-        except BlogPathException, e:
+        except BlogPathException as e:
             return exc.HTTPNotFound(str(e))
-        except exc.HTTPException, e:
+        except exc.HTTPException as e:
             return e.wsgi_response
 
         if feed == 'rss':
