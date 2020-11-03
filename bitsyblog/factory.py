@@ -3,9 +3,10 @@ factories for bistyblog
 """
 
 from bitsyauth import BitsyAuth
-from bitsyblog import BitsyBlog, BitsierBlog
 from getpass import getpass
 from paste.httpexceptions import HTTPExceptionHandler
+from .bitsyblog import BitsyBlog, BitsierBlog
+
 
 def get_args(app_conf, app=BitsyBlog):
     """return arguments for bitsyblog and its handlers"""
