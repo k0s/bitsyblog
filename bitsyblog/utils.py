@@ -3,8 +3,6 @@
 import cgi
 import datetime
 import os
-import urllib
-import urllib2
 
 import docutils
 import docutils.core
@@ -33,12 +31,9 @@ def ReST2html(string):
 
 
 def validate_css(css):
-    """use a webservice to determine if the argument is valid css"""
-    url = 'http://jigsaw.w3.org/css-validator/validator?text=%s'
-    url = url % urllib.quote_plus(css)
-    foo = urllib2.urlopen(url)
-    text = foo.read()
-    return not 'We found the following errors' in text # XXX hacky
+    # DEPRECATED!  Just return `True` for now
+    return True
+
 
 def date(datestamp):
     datestamp = os.path.split(datestamp)[-1]
