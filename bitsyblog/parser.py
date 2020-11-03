@@ -32,7 +32,12 @@ __all__ = ["parse", "parserinfo"]
 try:
     from cStringIO import StringIO
 except ImportError:
-    from StringIO import StringIO
+    try:
+        # python2
+        from StringIO import StringIO
+    except ImportError:
+        # python3
+        from io import StringIO
 
 class _timelex:
     def __init__(self, instream):
