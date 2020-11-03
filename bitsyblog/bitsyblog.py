@@ -17,14 +17,14 @@ import re
 from . import utils
 from .blog import FileBlog
 from .roles import roles
-from cStringIO import StringIO
+
 from docutils.utils import SystemMessage
 from genshi.builder import Markup
 from genshi.template import TemplateLoader
+from io import StringIO
 from paste.fileapp import FileApp
 from pkg_resources import iter_entry_points
 from pkg_resources import resource_filename
-from StringIO import StringIO
 from urlparse import urlparse
 from webob import Request, Response, exc
 
