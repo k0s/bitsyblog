@@ -17,6 +17,7 @@ import re
 from . import utils
 from .blog import FileBlog
 from .roles import roles
+from .user import FilespaceUsers
 
 from docutils.utils import SystemMessage
 from genshi.builder import Markup
@@ -83,7 +84,6 @@ class BitsyBlog(object):
                                    }
 
         # abstract attributes
-        from user import FilespaceUsers
         self.users = FilespaceUsers(self.file_dir)
         self.blog = FileBlog(self.file_dir)
         self.cooker = self.restructuredText
