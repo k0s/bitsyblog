@@ -200,7 +200,7 @@ class FilespaceUsers(BitsyUsers):
                 try:
                     setting.set(kw[setting.name])
                     newsettings[setting.name] = setting.value
-                except settings.InvalidSettingError, e:
+                except settings.InvalidSettingError as e:
                     errors[setting.name] = str(e)
 
         if errors:
