@@ -25,8 +25,14 @@ from io import StringIO
 from paste.fileapp import FileApp
 from pkg_resources import iter_entry_points
 from pkg_resources import resource_filename
-from urlparse import urlparse
 from webob import Request, Response, exc
+
+try:
+    # python2
+    from urlparse import urlparse
+except ImportError:
+    # python3
+    from urllib.parse import urlparse
 
 
 class BlogPathException(Exception):
