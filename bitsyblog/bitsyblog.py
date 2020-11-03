@@ -655,26 +655,13 @@ class BitsyBlog(object):
         buffer = StringIO()
         for entry in blog:
             buffer.write('[ {} ]\n\n'.format(entry.date.strftime(self.date_format)))
-            buffer.write('{}\n\n'.format(entry.body.strip())
+            buffer.write('{}\n\n'.format(entry.body.strip()))
         return buffer.getvalue()
 
     def restructuredText(self, string):
         """renders a string with restructured text"""
         body = utils.ReST2html(string)
-        retval = '<div class="blog-body">%s</div>' % body
-        return retval
-
-#         # XXX this should be reenabled if 'system-message's again appear in the markup
-#         try:
-#             foo = etree.fromstring(retval)
-#         except etree.XMLSyntaxError:
-#             return retval
-#         # should cleanup the <div class="system-message">
-#         for i in foo.getiterator():
-#             if dict(i.items()).get('class') ==  'system-message':
-#                 i.clear()
-#         return etree.tostring(foo)
-
+        return '<div class="blog-body">%s</div>' % body
 
     ### feeds
 
