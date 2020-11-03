@@ -27,6 +27,9 @@ from pkg_resources import iter_entry_points
 from pkg_resources import resource_filename
 from webob import Request, Response, exc
 
+# python3 (only, for now and probably ever)
+string = (str,)
+
 try:
     # python2
     from urlparse import urlparse
@@ -67,7 +70,7 @@ class BitsyBlog(object):
 
             # convert kw_value to the proper type
             _type = type(value)
-            if isinstance(kw_value, basestring) and not issubclass(_type, basestring) and value is not None:
+            if isinstance(kw_value, string) and not issubclass(_type, string) and value is not None:
                 if _type == bool:
                     kw_value = kw_value.lower() == 'true'
                 else:
