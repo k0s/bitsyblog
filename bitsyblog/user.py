@@ -4,8 +4,8 @@ bitsyblog users
 
 import os
 import random
-import settings
 import shutil
+from . import settings
 from .roles import roles
 from webob import exc
 
