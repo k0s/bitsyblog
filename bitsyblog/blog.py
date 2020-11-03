@@ -6,9 +6,9 @@ blog models
 import datetime
 import os
 import sys
-import utils
-from cStringIO import StringIO
+from . import utils
 from glob import glob
+from io import StringIO
 from pkg_resources import iter_entry_points
 
 
