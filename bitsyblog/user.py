@@ -83,11 +83,11 @@ class FilespaceUsers(BitsyUsers):
     def secret(self, user):
         secretfile = self.home(user, '.secret')
         if os.path.exists(secretfile):
-            secret = int(file(secretfile).read().strip())
+            secret = int(open(secretfile).read().strip())
         else:
             secret = random.randint(1024, 1024**4)
-            secretfile = file(secretfile, 'w')
-            print >> secretfile, secret
+            with open(secretfile, 'w') as secretfile:
+                secretfile.write('{}\n'.format(secret))
         return secret
 
     def preferences_file(self, user):
@@ -103,9 +103,9 @@ class FilespaceUsers(BitsyUsers):
                 css_files.insert(0, css_files.pop(index))
             except ValueError:
                 pass
-        retval = [ dict(filename=i, name=i.rsplit('.css',1)[0],
-                        css=file(os.path.join(css_dir, i)).read())
-                   for i in css_files ]
+        retval = [dict(filename=i, name=i.rsplit('.css',1)[0],
+                       css=open(os.path.join(css_dir, i)).read())
+                  for i in css_files]
         return retval
 
 
