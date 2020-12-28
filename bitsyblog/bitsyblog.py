@@ -443,8 +443,8 @@ class BitsyBlog(object):
     ### methods for linking and URLs
 
     def link(self, request, path='', permanant=False):
-        if isinstance(path, basestring):
-            path = [ path ]
+        if isinstance(path, str):
+            path = [path]
         if not path:
             path = ['']
         path = [ i.strip('/') for i in path ]
