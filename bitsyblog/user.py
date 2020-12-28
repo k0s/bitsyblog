@@ -161,7 +161,7 @@ class FilespaceUsers(BitsyUsers):
         pw_file = '.password' # name of the password file on the filesystem
         password = self.home(user, pw_file)
         if os.path.exists(password):
-            return file(password).read().strip()
+            return open(password).read().strip()
         return  '' # unspecified password
 
     def settings(self, name):
